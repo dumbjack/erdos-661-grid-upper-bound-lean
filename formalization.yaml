@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: Erdős Problem 661 — Square Grid Upper Bound on Minimal Cross-Distances in R^2
+  description: Lean 4 formalization by Gemini Neon of Erdos661.erdos_661.variants.grid_upper_bound
+    from google-deepmind/formal-conjectures, proving F(n) = O(n / sqrt(log n)) for
+    the minimum number of distinct cross-distances between two disjoint n-point subsets
+    of the Euclidean plane R^2 via the square integer lattice and a self-contained
+    Selberg sieve upper bound on sums of two squares (Erdős 1946; Erdős–Pach 1990).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 52C10
+  - 11N36
+sources:
+- title: On sets of distances of n points
+  authors:
+  - Paul Erdős
+  location: Amer. Math. Monthly 53 (1946), 248–250 ([Er46])
+  type: paper
+  relationship: formalizes
+  note: Establishes that the sqrt(n) x sqrt(n) integer grid determines O(n / sqrt(log n))
+    distinct distances via Landau's upper bound on numbers representable as sums of
+    two squares.
+- title: Variations on the theme of repeated distances
+  authors:
+  - Paul Erdős
+  - János Pach
+  location: Combinatorica 10 (1990), 261–269 ([ErPa90])
+  type: paper
+  relationship: formalizes
+  note: Formulates the bipartite cross-distance function F(n) and notes the O(n / sqrt(log n))
+    upper bound from splitting 2n points of a square integer grid into two halves of
+    size n.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/661.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/661.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos661.erdos_661.variants.grid_upper_bound.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/661.lean
+  relationship: adapts
+  note: Adapted Erdos661.crossDistanceSet, Erdos661.minimalCrossDistances, and Erdos661.erdos_661.variants.grid_upper_bound.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos661.erdos_661.variants.grid_upper_bound from
+    google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos661
+  statements:
+  - name: erdos_661.variants.grid_upper_bound
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/661.lean.
