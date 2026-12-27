@@ -4,5 +4,10 @@
   "theorem_names": [
     "Erdos661.erdos_661.variants.grid_upper_bound"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
